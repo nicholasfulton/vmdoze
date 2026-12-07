@@ -3,7 +3,7 @@
 # ---- build: compile libvirt-python against Debian's libvirt headers --------------------------
 FROM python:3.12-slim AS build
 RUN apt-get update \
- && apt-get install -y --no-install-recommends gcc pkg-config libvirt-dev \
+ && apt-get install -y --no-install-recommends gcc libc6-dev pkg-config libvirt-dev \
  && rm -rf /var/lib/apt/lists/*
 RUN python -m venv /opt/venv
 ENV PATH=/opt/venv/bin:$PATH PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
