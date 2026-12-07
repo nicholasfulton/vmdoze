@@ -1,0 +1,13 @@
+{
+  "vms": {
+    "Executor": {
+      "permissions": ["status", "wake", "sleep", "hold"],
+      "idle_minutes": 15,
+      "max_minutes": 120
+    },
+    "Windows 11": {
+      "permissions": ["status"],
+      "watch": false
+    }
+  }
+}

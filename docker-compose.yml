@@ -1,0 +1,30 @@
+# Example deployment. No ports are published: cloudflared (or your reverse proxy) reaches the
+# container over the shared Docker network as http://vmdoze:8000/mcp.
+#
+#   docker network create proxynet    # once, if it doesn't exist yet
+#   cp .env.example .env              # then fill in AUTH_TOKENS
+#   docker compose up -d
+services:
+  vmdoze:
+    image: ghcr.io/OWNER/vmdoze:latest
+    container_name: vmdoze
+    restart: unless-stopped
+    user: "99:100"            # group 100 must be able to use the libvirt socket (Unraid default)
+    env_file: .env
+    environment:
+      CONFIG_FILE: /config/vmdoze.json
+    volumes:
+      - /var/run/libvirt/libvirt-sock:/var/run/libvirt/libvirt-sock
+      - ./vmdoze.json:/config/vmdoze.json:ro
+      - ./hold:/data/hold:ro   # `touch ./hold/<vm name>` on the host to keep a VM awake
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    networks: [proxynet]
+
+networks:
+  proxynet:
+    external: true
