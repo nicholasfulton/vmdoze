@@ -20,7 +20,8 @@ RUN pip install "libvirt-python==$(pkg-config --modversion libvirt)" . \
 FROM python:3.12-slim
 LABEL org.opencontainers.image.title="vmdoze" \
       org.opencontainers.image.description="Least-privilege MCP server to wake and hibernate allowlisted libvirt VMs" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.source="https://github.com/nicholasfulton/vmdoze"
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libvirt0 \
  && rm -rf /var/lib/apt/lists/* \

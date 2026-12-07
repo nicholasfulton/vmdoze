@@ -6,7 +6,7 @@
 #   docker compose up -d
 services:
   vmdoze:
-    image: ghcr.io/OWNER/vmdoze:latest
+    image: ghcr.io/nicholasfulton/vmdoze:latest
     container_name: vmdoze
     restart: unless-stopped
     user: "99:100"            # group 100 must be able to use the libvirt socket (Unraid default)

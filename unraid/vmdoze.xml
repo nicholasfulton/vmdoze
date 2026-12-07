@@ -1,18 +1,18 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>vmdoze</Name>
-  <Repository>ghcr.io/OWNER/vmdoze:latest</Repository>
-  <Registry>https://github.com/OWNER/vmdoze/pkgs/container/vmdoze</Registry>
+  <Repository>ghcr.io/nicholasfulton/vmdoze:latest</Repository>
+  <Registry>https://github.com/nicholasfulton/vmdoze/pkgs/container/vmdoze</Registry>
   <Network>proxynet</Network>
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/OWNER/vmdoze/issues</Support>
-  <Project>https://github.com/OWNER/vmdoze</Project>
+  <Support>https://github.com/nicholasfulton/vmdoze/issues</Support>
+  <Project>https://github.com/nicholasfulton/vmdoze</Project>
   <Overview>Least-privilege MCP server that lets an AI agent (e.g. a Claude custom connector) wake, hibernate and check a small allowlist of VMs, plus an idle watcher that hibernates them (libvirt managedsave) when they go quiet.[br][br]SECURITY: mounting the libvirt socket is effectively root on this server. The VM allowlist and authentication are the security boundary. Never publish the port; reach it only through Cloudflare Tunnel or a reverse proxy on the same Docker network. See the README before installing.</Overview>
   <Category>Tools: Productivity:</Category>
   <WebUI/>
-  <TemplateURL>https://raw.githubusercontent.com/OWNER/vmdoze/master/unraid/vmdoze.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/nicholasfulton/vmdoze/master/unraid/vmdoze.xml</TemplateURL>
   <Icon/>
   <ExtraParams>--user 99:100 --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true</ExtraParams>
   <PostArgs/>
